@@ -7,6 +7,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
+        // Use env var for Docker (backend service name), fallback to localhost
         target: process.env.VITE_API_PROXY_TARGET || 'http://localhost:8788',
         changeOrigin: true,
       },

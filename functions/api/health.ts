@@ -29,8 +29,6 @@ export const onRequestGet: PagesFunction<Env> = async ({ env }) => {
   const envName = getEnvironment(env as EnvVars)
   const siteUrl = (env as any)?.SITE_URL || ''
 
-  const startTotal = Date.now()
-
   // Run checks in parallel but with independent error handling
   const [d1Result, r2Result] = await Promise.all([
     checkD1(env?.DB),

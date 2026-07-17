@@ -1,10 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
-// Mock bindings will be provided by miniflare config
-// We test health handler logic
-
-// We need to import after mocks - define handler type
-type D1Result = { results: any[] }
+// Mock bindings for testing health handler
 type MockD1 = {
   prepare: (sql: string) => { first: () => Promise<any> }
 }
